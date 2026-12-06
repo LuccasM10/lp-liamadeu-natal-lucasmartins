@@ -228,7 +228,6 @@ p { margin: 0; }
 }
 .card.ultimas .selo-status { background: var(--terracota); color: #fff; }
 .card.esgotado .selo-status { background: var(--pinho-escuro); color: var(--creme); }
-.card.esgotado .card-foto img { filter: grayscale(.55) brightness(.92); }
 .card.esgotado .btn-card { background: var(--linha); color: var(--tinta-suave); pointer-events: none; }
 
 /* bolos */
