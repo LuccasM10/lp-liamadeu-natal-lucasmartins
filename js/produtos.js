@@ -16,7 +16,7 @@ window.STATUS_PRODUTOS = {
   "pave":                     "disponivel",
   "mousse-duo":               "disponivel",
   "max-brownie":              "disponivel",
-  "bolachinhas":              "disponivel",
+  "bolachinhas":              "esgotado",
   "guirlanda-brigadeiro":     "disponivel",
   "caixa-pequena":            "disponivel",
   "caixa-presenteavel":       "disponivel",
