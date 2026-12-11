@@ -49,6 +49,30 @@
     }
   });
 
+  /* ---- Tamanho esgotado (só uma linha da tabela de preços) ---- */
+  var tamanhos = window.TAMANHOS_ESGOTADOS || {};
+  document.querySelectorAll(".card[data-id]").forEach(function (card) {
+    var lista = tamanhos[card.getAttribute("data-id")];
+    if (!lista || !lista.length) return;
+    card.querySelectorAll(".precos > div").forEach(function (linha) {
+      var dt = linha.querySelector("dt");
+      var dd = linha.querySelector("dd");
+      if (!dt || !dd) return;
+      var nome = dt.textContent.split("·")[0].trim().toLowerCase();
+      var bate = lista.some(function (t) { return String(t).trim().toLowerCase() === nome; });
+      if (!bate) return;
+      linha.classList.add("tam-esgotado");
+      var preco = document.createElement("s");
+      preco.className = "preco-riscado";
+      while (dd.firstChild) preco.appendChild(dd.firstChild);
+      var balao = document.createElement("span");
+      balao.className = "balao-esgotado";
+      balao.textContent = "Esgotado";
+      dd.appendChild(balao);
+      dd.appendChild(preco);
+    });
+  });
+
   /* ---- Aviso de rascunho: conta itens a confirmar ---- */
   var pendentes = document.querySelectorAll(".pendente").length;
   var aviso = document.getElementById("aviso-rascunho");

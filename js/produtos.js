@@ -23,6 +23,18 @@ window.STATUS_PRODUTOS = {
   "caixa-grande":             "disponivel"
 };
 
+/* ============================================================
+   TAMANHO ESGOTADO — quando só um tamanho acabou e o resto do
+   card continua à venda. Use o nome do tamanho como aparece na
+   tabela de preços ("Mini", "Médio", "Grande").
+   Para voltar a vender, apague a linha do produto.
+   ============================================================ */
+window.TAMANHOS_ESGOTADOS = {
+  "chocotone-tradicional": ["Grande"],
+  "chocotone-recheado":    ["Grande"],
+  "panetone-frutas":       ["Grande"]
+};
+
 /* WhatsApp da loja (somente números, com 55 + DDD) */
 window.WHATSAPP_LOJA = "5545999127938";
 
