@@ -35,6 +35,21 @@ window.TAMANHOS_ESGOTADOS = {
   "panetone-frutas":       ["Grande"]
 };
 
+/* ============================================================
+   OPÇÃO ESGOTADA — para cards com "Opção A / Opção B".
+   Use o começo do título da opção, antes do "·" ("Opção A").
+   Balão ESGOTADO ao lado do título; se todas as opções do card
+   acabarem, o botão do card também fica desligado.
+   Para voltar a vender, apague a opção (ou a linha do produto).
+   ============================================================ */
+window.OPCOES_ESGOTADAS = {
+  "caixa-pequena": ["Opção A", "Opção B"]   /* 4 docinhos e Slice Brownie */
+};
+
+/* Seção Empresas (Slice Brownie corporativo): true = balão ESGOTADO
+   nos preços da tabela e botão de orçamento desligado. false = à venda. */
+window.EMPRESAS_ESGOTADO = true;
+
 /* WhatsApp da loja (somente números, com 55 + DDD) */
 window.WHATSAPP_LOJA = "5545999127938";
 

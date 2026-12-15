@@ -73,6 +73,56 @@
     });
   });
 
+  function criarBalao() {
+    var balao = document.createElement("span");
+    balao.className = "balao-esgotado";
+    balao.textContent = "Esgotado";
+    return balao;
+  }
+  function desligarBotao(b) {
+    b.textContent = "Esgotado";
+    b.removeAttribute("href");
+    b.setAttribute("aria-disabled", "true");
+  }
+
+  /* ---- Opção esgotada (Opção A / Opção B dentro do card) ---- */
+  var opcoes = window.OPCOES_ESGOTADAS || {};
+  document.querySelectorAll(".card[data-id]").forEach(function (card) {
+    var lista = opcoes[card.getAttribute("data-id")];
+    if (!lista || !lista.length) return;
+    var blocos = card.querySelectorAll(".opcoes");
+    var fora = 0;
+    blocos.forEach(function (bloco) {
+      var titulo = bloco.querySelector(".opcoes-titulo");
+      if (!titulo) return;
+      var nome = titulo.textContent.split("·")[0].trim().toLowerCase();
+      var bate = lista.some(function (t) { return String(t).trim().toLowerCase() === nome; });
+      if (!bate) return;
+      bloco.classList.add("opcao-esgotada");
+      titulo.appendChild(criarBalao());
+      fora++;
+    });
+    if (blocos.length && fora === blocos.length) {
+      card.querySelectorAll(".btn-card").forEach(desligarBotao);
+    }
+  });
+
+  /* ---- Seção Empresas esgotada (tabela do Slice Brownie + botão de orçamento) ---- */
+  var empresas = document.getElementById("empresas");
+  if (window.EMPRESAS_ESGOTADO && empresas) {
+    empresas.querySelectorAll(".tabela tbody tr").forEach(function (tr) {
+      var td = tr.lastElementChild;
+      if (!td) return;
+      tr.classList.add("tam-esgotado");
+      var preco = document.createElement("s");
+      preco.className = "preco-riscado";
+      while (td.firstChild) preco.appendChild(td.firstChild);
+      td.appendChild(criarBalao());
+      td.appendChild(preco);
+    });
+    empresas.querySelectorAll(".js-whats").forEach(desligarBotao);
+  }
+
   /* ---- Aviso de rascunho: conta itens a confirmar ---- */
   var pendentes = document.querySelectorAll(".pendente").length;
   var aviso = document.getElementById("aviso-rascunho");
