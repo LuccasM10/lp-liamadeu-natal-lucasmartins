@@ -6,9 +6,9 @@
      "esgotado"    → selo "Esgotado", foto apagada e botão desligado
    ============================================================ */
 window.STATUS_PRODUTOS = {
-  "chocotone-tradicional":    "disponivel",
-  "chocotone-recheado":       "disponivel",
-  "panetone-frutas":          "disponivel",
+  "chocotone-tradicional":    "esgotado",
+  "chocotone-recheado":       "esgotado",
+  "panetone-frutas":          "esgotado",
   "banoffee":                 "disponivel",
   "brulee":                   "disponivel",
   "torta-chocolate-maracuja": "disponivel",
@@ -30,9 +30,9 @@ window.STATUS_PRODUTOS = {
    Para voltar a vender, apague a linha do produto.
    ============================================================ */
 window.TAMANHOS_ESGOTADOS = {
-  "chocotone-tradicional": ["Grande"],
-  "chocotone-recheado":    ["Grande"],
-  "panetone-frutas":       ["Grande"]
+  "chocotone-tradicional": ["Mini", "Médio", "Grande"],
+  "chocotone-recheado":    ["Mini", "Médio", "Grande"],
+  "panetone-frutas":       ["Mini", "Médio", "Grande"]
 };
 
 /* ============================================================
